@@ -30,7 +30,7 @@
   <!-- CONNECTING -->
   <h2>Connecting</h2>
   <h3>
-    <a name="why-cant-i-connect-to-the-server">Why can't I connect?</a>
+    <a name="why-cant-i-connect-to-the-server">Why can't I connect to the server?</a>
   </h3>
   <p>
     Coming soon!
