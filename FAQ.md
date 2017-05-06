@@ -47,7 +47,7 @@
     <a name="what-is-the-difference-between-a-voice-and-a-query-port">What is the difference between a voice and a query port?</a>
   </h3>
   <p>
-    Coming soon!
+    The voice port is the port used for clients to connect to the server. Typically, a server's address is "www.xxx.yyy.zzz:1234" or "www.domain.com:1234," where the 1234 represents the voice port (default 9987) used to connect via client. The query port (default 10011) is the port used by query accounts to connect via Telnet. If your server is through a host, there's a chance your query is not the default. If that is the case, your host should let you know what your query port is when you receive your server. Otherwise, you can only find your query port within the "server.ini" file.
   </p>
   
   <h3>
