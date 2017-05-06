@@ -3,7 +3,7 @@
 <head>
 </head>
 <body>
-  <h1>Frequently Asked Questions</h1>
+  <h1><a name="faq">Frequently Asked Questions</a></h1>
 
   <h2>Connecting</h2>
   <ul>
@@ -25,7 +25,6 @@
     <li><a href="#why-does-clientleaveevent-provide-getclientid-but-not-getclientuniqueid-or-getclientnickname">Why does ClientLeaveEvent only provide getClientId(), but not getClientUniqueId() or getClientNickname()?</a></li>
     <li><a href="#whats-the-difference-between-a-client-id-a-database-id-and-a-unique-id">What's the difference between a Client ID, a Database ID, and a Unique ID?</a></li>
   </ul>
-  
   
   <!-- CONNECTING -->
   <h2>Connecting</h2>
@@ -60,7 +59,7 @@
     <b>Note that any query created will share its UID with the client that created it.</b><br />
     This issue is especially pronounced when privately messaging users from the query while the target user has an existing private conversation active with the creator.
   </p>
-  
+  <a href="#faq">Back to Top</a>
   <!-- SERVER EVENTS -->
   <h2>Server Events</h2>
   <h3>
@@ -83,7 +82,7 @@
   <p>
     The invoker is the person <i>causing</i> the event to be triggered, while the client is the person being <i>affected</i> by the event. In the example of a ClientLeaveEvent triggered by kicking a client, the person being affected (the client) is the person <i>leaving</i> while the person causing the event (the invoker) is the person <i>kicking</i> the victim. If someone left of their own volition, they are still the client; there is just no invoker.
   </p>
-  
+  <a href="#faq">Back to Top</a>
   <!-- CLIENT OBJECTS / INFORMATION -->
   <h2>Client Objects / Information</h2>
   <h3>
@@ -99,6 +98,6 @@
   <p>
     Coming soon!
   </p>
-  
+  <a href="#faq">Back to Top</a>
 </body>
 </html>
