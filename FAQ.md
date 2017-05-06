@@ -31,7 +31,9 @@ Coming soon!
 
 ### What is the difference between a voice and a query port?
 
-The voice port is the port used for clients to connect to the server. Typically, a server's address is "www.xxx.yyy.zzz:1234" or "www.domain.com:1234," where the 1234 represents the voice port (default 9987) used to connect via client. The query port (default 10011) is the port used by query accounts to connect via Telnet. If your server is through a host, there's a chance your query is not the default. If that is the case, your host should let you know what your query port is when you receive your server. Otherwise, you can only find your query port within the "server.ini" file.
+The voice port is the port used for clients to connect to the server. If a server's address is of the form "www.domain.com:9999," the 9999 represents the voice port (default 9987) used to connect via client. The voice port is also known as the virtual server port. (_Note that servers that can be connected to without a port *may* be on the default voice port. It could also be the case that they are utilizing a DNS to resolve the port automatically._)
+
+The query port (default 10011) is the port used by query accounts to connect via Telnet. If your server is through a host, there's a chance your query is not the default. If that is the case, your host should let you know what your query port is when you receive your server. Otherwise, you can only find your query port within the "server.ini" file.
 
 ### How do I create a Server Query login?
 
@@ -69,7 +71,10 @@ The invoker is the person *causing* the event to be triggered, while the client 
 Coming soon!
 
 ### What's the difference between a Client ID, a Database ID, and a Unique ID?
+When a user starts up their TS3 client for the first time, they are given a default identity. That identity contains the "TeamSpeak Unique ID," also known as the "TS3UID," the "Unique ID," or just the "UID." Each UID is paired with that identity profile permanently, and follows that identity to any server it connects to. A UID is 28 digits long, can contain alphanumeric characters and symbols (excluding ';', ''', '"', '-', and ' ') and always ends with an equals ('=') sign.
 
-Coming soon!
+When a user connects to a server for the first time, they are assigned a Database ID (also known as a "DBID.") This integer is used within the server's database to store information that is persistent across that client's connections to the server (such as groups, avatars, bans, etc.) A user's DBID is unique only at the server level; a user connecting to multiple servers will have the same UID across all servers, but each server will have a different DBID for that user.
+
+Finally, the client ID is utilized by the server to identify _active connections_ to the server. This ID cannot be used to identify users when they are offline, and cannot be considered unique to a user (or a user unique to it.)
 
 [Back to Top](#frequently-asked-questions)
