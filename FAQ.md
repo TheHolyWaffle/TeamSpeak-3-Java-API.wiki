@@ -10,7 +10,7 @@
 ## Server Events
 
 - [Why can't I listen to channel chat for *all* channels?](#why-cant-i-listen-to-channel-chat-for-all-channels)
-- [Why am I getting a command error by calling getClientInfo() on a ClientLeveEvent?](#why-am-i-getting-a-command-error-by-calling-getclientinfo-on-a-clientleveevent)
+- [Why am I getting a command error by calling getClientInfo() on a ClientLeaveEvent?](#why-am-i-getting-a-command-error-by-calling-getclientinfo-on-a-clientleaveevent)
 - [What is the difference between an event's client and invoker?](#what-is-the-difference-between-an-events-client-and-invoker)
 
 ## Client Objects / Information
@@ -54,9 +54,9 @@ First, it helps to understand that a query is essentially a *text-only client*. 
 
 This is a limitation of the ServerQuery interface as provided by TeamSpeak, and thus something we cannot fix.
 
-### Why am I getting a command error by calling getClientInfo() on a ClientLeveEvent?
+### Why am I getting a command error by calling getClientInfo() on a ClientLeaveEvent?
 
-Coming soon!
+The Event is fired after the user already left the server. Since ``getClientInfo()`` only works with online clients you cannot use this command with the ID anymore. Unfortunately for us, the ``ClientLeaveEvent`` only responds with the client's ID, [which is volatile](#whats-the-difference-between-a-client-id-a-database-id-and-a-unique-id) and thus cannot be used to grab information about the client that has left anymore. You would need to store client ID -> DBID/UID mappings in a map to still identify the client.
 
 ### What is the difference between an event's client and invoker?
 
@@ -75,6 +75,6 @@ When a user starts up their TS3 client for the first time, they are given a defa
 
 When a user connects to a server for the first time, they are assigned a Database ID (also known as a "DBID.") This integer is used within the server's database to store information that is persistent across that client's connections to the server (such as groups, avatars, bans, etc.) A user's DBID is unique only at the server level; a user connecting to multiple servers will have the same UID across all servers, but each server will have a different DBID for that user.
 
-Finally, the client ID is utilized by the server to identify _active connections_ to the server. This ID cannot be used to identify users when they are offline, and cannot be considered unique to a user (or a user unique to it.)
+Finally, the client ID is utilized by the server to identify _active connections_ to the server. This ID cannot be used to identify users when they are offline, and cannot be considered unique to a user (or a user unique to it.). It's also the only information about a leaving client in ``ClientLeaveEvent``, see [here](#why-am-i-getting-a-command-error-by-calling-getclientinfo-on-a-clientleaveevent) for more information. 
 
 [Back to Top](#frequently-asked-questions)
