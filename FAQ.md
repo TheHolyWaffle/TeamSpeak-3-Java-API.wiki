@@ -41,7 +41,7 @@ While connected to a TeamSpeak server through a client, go to "Tools" along the 
 
 The next screen will display both the name and the password your query will use to connect.
 
-**Note that any query created this way will share its UId with the client who created it.**  
+**Note that any query created this way will share its database ID and UId with the client who created it.**  
 This issue is especially pronounced when privately messaging users from the query while the target user has an existing private conversation active with the creator.
 
 [Back to Top](#frequently-asked-questions)
