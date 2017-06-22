@@ -67,8 +67,8 @@ The invoker is the person *causing* the event to be triggered, while the client 
 ## Client Objects / Information
 
 ### Why does ClientLeaveEvent only provide getClientId(), but not getClientUniqueId() or getClientNickname()?
-
-Coming soon!
+The TeamSpeak Query service sends very little information with its events. When a `ClientLeaveEvent` is fired, the only information sent to us is the standard for most events (client and invoker information) as well as the reason for leaving. However, since the client no longer has an active connection, very little can be learned by using their ClientId since it no longer exists. As the client's UniqueID and Nickname are normally only found by using the ClientId, this information is now unavailable.  
+The most common work-around to this issue appears to be creating a `Map<Integer, Client>` or similar to cache the connected clients.  
 
 ### What's the difference between a Client ID, a Database ID, and a Unique ID?
 When a user starts up their TS3 client for the first time, they are given a default identity. That identity contains the "TeamSpeak Unique ID," also known as the "TS3UID," the "Unique ID," or just the "UID." Each UID is paired with that identity profile permanently, and follows that identity to any server it connects to. A UID is 28 digits long, can contain alphanumeric characters and symbols (excluding ';', ''', '"', '-', and ' ') and always ends with an equals ('=') sign. Exceptions to this rule include the "serveradmin" account, which always uses the special UID `serveradmin`, and anonymous query connections, which always use the special UID `ServerQuery`.
