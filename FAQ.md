@@ -23,7 +23,20 @@
 ## Connecting
 ### Why can't I connect to the server?
 
-Coming soon!
+To establish a connection to Query Server, you must modify the `query_ip_whitelist.txt` file located in your `teamspeak3-server_<platform(linux for me)>_<architecture(amd64 for me)>` directory.
+Next, put the IP address from which your program will be logged in.
+
+#### Example:
+```bash
+TS3Server/teamspeak3-server_linux_amd64# echo "0.0.0.0" >> query_ip_whitelist.txt
+TS3Server/teamspeak3-server_linux_amd64# cat query_ip_whitelist.txt
+127.0.0.1
+::1
+83.192.24.254
+0.0.0.0
+```
+
+That's it!
 
 ### Why am I getting a TS3ConnectionFailedException?
 
