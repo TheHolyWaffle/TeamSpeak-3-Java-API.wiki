@@ -12,6 +12,7 @@
 - [Why can't I listen to channel chat for *all* channels?](#why-cant-i-listen-to-channel-chat-for-all-channels)
 - [Why am I getting a command error by calling getClientInfo() on a ClientLeaveEvent?](#why-am-i-getting-a-command-error-by-calling-getclientinfo-on-a-clientleaveevent)
 - [What is the difference between an event's client and invoker?](#what-is-the-difference-between-an-events-client-and-invoker)
+- [Why are messages to my query being sent to my client?](#why-are-messaged-to-the-query-being-sent-to-my-client)
 
 ## Client Objects / Information
 
@@ -61,6 +62,10 @@ The Event is fired after the user already left the server. Since ``getClientInfo
 ### What is the difference between an event's client and invoker?
 
 The invoker is the person *causing* the event to be triggered, while the client is the person being *affected* by the event. In the example of a ClientLeaveEvent triggered by kicking a client, the person being affected (the client) is the person *leaving* while the person causing the event (the invoker) is the person *kicking* the victim. If someone left of their own volition, they are still the client; there is just no invoker.
+
+### Why are messages to my query being sent to my client?
+
+The major known reason behind this is that your query login credentials were creating using a client identity of yours that is currently connected to the same server as the query program. Since "you" and the query share the same Unique Identity, the client attempts to send messages to another client before attempting to send messages to a query. As such, responses to query messages will be sent to your client instead. For a more in-depth answer (and steps to fix,) see [this Issue response](https://github.com/TheHolyWaffle/TeamSpeak-3-Java-API/issues/221#issuecomment-351604859).
 
 [Back to Top](#frequently-asked-questions)
 
